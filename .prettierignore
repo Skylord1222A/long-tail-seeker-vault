@@ -1,0 +1,12 @@
+# Add files here to ignore them from prettier formatting
+/.expo
+/android
+/coverage
+/dist
+/ios
+/tmp
+pnpm-lock.yaml
+.agents
+agent
+# Frozen on-chain vault logic, kept byte-identical to the audited source
+/src/lib/vault.ts

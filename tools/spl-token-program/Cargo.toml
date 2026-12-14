@@ -1,0 +1,16 @@
+[package]
+name = "spl-token-program"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Exists only so `cargo test-sbf` can produce spl_token.so for ProgramTest,
+# which ignores native processors when SBF_OUT_DIR is set.
+[lib]
+name = "spl_token"
+crate-type = ["cdylib", "lib"]
+doctest = false
+
+[dependencies]
+solana-program = "=2.2.1"
+spl-token = { version = "=7.0.0", features = ["no-entrypoint"] }

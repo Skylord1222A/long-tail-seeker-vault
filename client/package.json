@@ -1,0 +1,14 @@
+{
+  "name": "long-tail-seeker-vault-client",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Devnet driver for the long-tail-seeker-vault program",
+  "scripts": {
+    "flow": "node devnet-flow.mjs"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.9",
+    "@solana/web3.js": "^1.98.0"
+  }
+}

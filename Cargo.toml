@@ -1,0 +1,3 @@
+[workspace]
+members = ["program", "tools/spl-token-program"]
+resolver = "2"

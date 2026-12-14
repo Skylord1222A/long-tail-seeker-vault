@@ -1,0 +1,78 @@
+{
+  "cluster": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "programId": "PT9dNpiHMoxqWXSmdwSF63DYv6Q41XDdVwpHnHXwVS7",
+  "owner": "HYpznfyM3CJRkDaHZGwiXKgAEi5kkSE2APcr4XSqea24",
+  "whitelist": [
+    "4CsRW5ycKifZe1qMW4cTxwVZRuMNuWTU98u6eiP3qccx",
+    "3KGrsSmAkLDyhh6tSQ5j4ZRPXx35NPwfGi3uiegiyYYS",
+    "GNXMFQ7wjHLkAwH8mbrS97fuz46PV29z7JVGLCrg9zvK",
+    "H1XvN7vu9RohfzhL9oXr3PtLvpWR9jWCw4Z4yjrC7nhG",
+    "7yM1ytZkJezzSgVGVc7mQNZmrMncxfUYA5bMQwbXEXhF"
+  ],
+  "vault": "DAHyMnJhKhzyMiB1FDK5AQAgyLrScE8ja2mrynB9pWgc",
+  "transactions": {
+    "createVault": {
+      "status": "skipped (vault already exists)"
+    },
+    "depositSol": {
+      "signature": "5gfMRRgaLqv29Snv6DCTSxeKTZ8ttL4R7oKrMezStaBDQxnL8jBEPZhyx5RpthkmGbLZniU875gHtZY7cZRAH4qd",
+      "status": "ok",
+      "lamports": 50000000
+    },
+    "withdrawSolWhitelisted": {
+      "signature": "23CvnQ8AaJSbSYG6xZTTRS1mMuDXJW5FnRx4Mhaz9gGe548saQXTVzUYoruxpjEJRXtU5yYK6yJBbmQ2RHcNyYpR",
+      "status": "ok",
+      "destination": "4CsRW5ycKifZe1qMW4cTxwVZRuMNuWTU98u6eiP3qccx",
+      "lamports": 10000000
+    },
+    "withdrawSolSixthAddress": {
+      "signature": "5KTS36fnjsdbWmSZ7gJM7j7sfDfi6hRJwnsfiLzDEqe5g1MQreKqtL8KW2hFqP2SpBvGj1zb1dX2zeDZoENmku9F",
+      "destination": "Eedkrt2wtcaG6tyvd4DoN5kDy6ssHFm1UpLntSVFKMVV",
+      "status": "failed as expected",
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      }
+    },
+    "depositToken": {
+      "signature": "5etLvcVqeZVyc76RrxDywAJB3EAWmFu4geYbRyj3iJv2DFbNgM5TwBu4N3tnV35S1z7jvcA1uYSNxucqBkJn5K43",
+      "status": "ok",
+      "amount": "10.000000",
+      "mint": "Fq7XEtfoP7rUtLxg17hNCGXmbUwmRNfcZfVE12Rqib35",
+      "vaultTokenAccount": "2NaWHbCVJjxWHkB2Ws6wGSTaPoXkkRve2fcG6YEbbeqv"
+    },
+    "withdrawTokenWhitelisted": {
+      "signature": "33tYwr6QEFADat1M53MoUXXDtuLEwbtAFgWZjt4T4UxXH6uce6sykNpJm8MbVcoENXsUfqWbFzJnMpuuzrJXabbX",
+      "status": "ok",
+      "amount": "4.000000",
+      "destinationTokenAccount": "ATBQ4bD5xtA9xgCv7f6ozojWzrU3o7U8b6AGMRHNWMiF",
+      "beneficiary": "4CsRW5ycKifZe1qMW4cTxwVZRuMNuWTU98u6eiP3qccx",
+      "beneficiaryBalance": "4000000"
+    },
+    "withdrawTokenSixthOwner": {
+      "signature": "4TRFjL1PomkvnhT78RR7wknuadhrR7ac6wdHDerryWpphQsuYnKXzHCJyLpLvmZhxYUiRusFNbfEk7GHzbZ3gSrt",
+      "status": "failed as expected",
+      "destinationTokenAccount": "AQ1cPEokMGZyqjMbcR2PuMsbYzbNzwrnExt2AcUNoTfA",
+      "beneficiary": "9RDv2YXZkLyNfdntJxMRCCNFLYCSHdSeExpTeWdDBrdU",
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      }
+    }
+  },
+  "testMint": "Fq7XEtfoP7rUtLxg17hNCGXmbUwmRNfcZfVE12Rqib35",
+  "vaultState": {
+    "lamports": 80847175,
+    "dataLength": 201,
+    "dataHex": "6c747661756c7431fdf5e243f9eca389d1ffd95400120bb1c927fc7138486c5f82e6da8e42b717f3492f9d76673c64c331cdce865a05b218024a8b8455ade079a027ef152a14074f312265c2dc5ca2843e815827c2131c24c46c8f751845e178e186aafb07387c73ebe462d1154fd8c26724f978f7feac8a03dae3b8e8da0e48114442b987c85c22a8edddf3c7273a68d31815dc18afa6deecf112f842eb7a58c79611cc0c7e4e4a33679547b2013cc250ae5fb2319f805d563134068b361246d076a8aad0c58ba17e"
+  }
+}
