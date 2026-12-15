@@ -1,4 +1,6 @@
-# long-tail-seeker-vault
+# Long-Tail Seeker Vault
+
+**Demo video:** https://youtube.com/shorts/PxoZ4S1Yjxk · **X post:** https://x.com/Dannyart_/status/2132635567036768654 · **APK:** https://expo.dev/artifacts/eas/5PMWHdq3RCSGYhF66sCj01iHkuvjDSZG83_pmAXFzpA.apk · **Repository:** https://github.com/Skylord1222A/long-tail-seeker-vault · **Screenshots:** [Screenshots](#screenshots)
 
 An immutable **5-address withdrawal vault** on Solana: the on-chain program plus an
 Expo mobile app (create, deposit/withdraw any SPL token, on-chain history, holdings,
@@ -11,6 +13,38 @@ templates repo HEAD `44efac78c3391a896c84e4521917995bc7f057cf` at scaffold time)
 The vault screens and program logic were then ported into that Expo Router structure.
 
 **Devnet only. Test SOL and test SPL tokens. No mainnet, no real money.**
+
+## Problem and customer
+
+A leaked seed phrase or private key drains a wallet in seconds, and nothing on-chain
+stops an attacker who already holds that key. Long-Tail Seeker Vault does not pretend
+to protect the key; it limits where the money can go. At vault creation the owner
+commits to exactly **five permanent withdrawal addresses**. Every withdrawal is
+checked on-chain against that list: SOL must go to one of the five pubkeys, tokens
+must go to token accounts owned by one of the five wallets, and anything else fails
+with `Custom(4) InvalidDestination` and moves no funds. There is no admin, no timelock,
+and no instruction that can edit, add to, or replace the list.
+
+**Customer:** the long-tail saver, an everyday holder of SOL or SPL tokens on a phone
+(a Seeker or any Android device with a Mobile Wallet Adapter wallet) who wants a
+simple savings vault and accepts the trade-off: five pre-committed exits and
+immutable rules instead of a custodial or upgradeable scheme.
+
+## Business and distribution
+
+- **Grant-funded first.** This is a devnet-only public good today: no users, no
+  revenue. The next milestone is a grant to fund an independent review, burning the
+  program upgrade authority, and shipping on mainnet.
+- **Optional-fee v2 (v1 immutable).** v1 has no fee mechanism of any kind and its
+  vault state can never be modified. Any protocol fee would only ever arrive in a new
+  v2 program as an optional fee, never by mutating v1 vaults.
+- **Premium / white-label.** Later revenue paths are premium app features (multiple
+  vaults, alerts, portfolio export) and white-label vault deployments for
+  communities, DAOs and wallets that want fixed-exit vaults under their own brand.
+- **Distribution.** Solana Seeker and the Solana dApp Store, plus this public GitHub
+  repository.
+- **Status:** devnet only, no users and no revenue yet; mainnet is grant-funded and
+  not live.
 
 ## Guarantees
 
@@ -278,7 +312,7 @@ For MWA the wallet only signs; the app broadcasts the signed transaction with
 `@solana/web3.js` and confirms it on devnet. The app requests the `devnet` chain and
 stores the authorization token in secure storage for automatic reauthorization.
 
-### Market data (CoinGecko)
+### Market data (keyless CoinGecko compliance)
 
 One keyless public call supplies every price in the app:
 
@@ -288,17 +322,21 @@ https://api.coingecko.com/api/v3/simple/price
   &include_24hr_change=true&include_last_updated_at=true
 ```
 
-- Home, Holdings, and Withdraw share a single in-memory cache; the app never makes
-  more than one request per 90 seconds, and manual refresh is throttled to the same
-  window. There are no sparklines or extra CoinGecko calls.
-- The last good response is persisted (`expo-secure-store`) so a cold start can show
-  it. On HTTP 429/failure the app backs off (60s, doubling, capped at 5 minutes) and
-  shows the last known price labelled **stale** with its fetch time. It never
-  fabricates a price and never hides the vault balances.
-- Every screen that shows a price displays **"Data by CoinGecko API"**.
-- **No API key is used anywhere.** The repository, the app code, and the APK contain
-  no CoinGecko key; `.env.example` contains only a warning about `EXPO_PUBLIC_*`
-  values.
+- **No key in the repo or the APK.** The app uses only the public keyless endpoint
+  above. The repository and app code contain no CoinGecko key, and the exported
+  Hermes bundle inside the release APK was scanned: `simple/price` and
+  `Data by CoinGecko API` appear, while `pro-api`, `EXPO_PUBLIC_COINGECKO`, and
+  `x-cg-pro-api-key` appear zero times. `.env.example` contains only a warning about
+  `EXPO_PUBLIC_*` values.
+- **Attribution.** Every screen that shows a price displays **"Data by CoinGecko API"**.
+- **90-second cache.** Home, Holdings, and Withdraw share a single in-memory cache;
+  the app never makes more than one request per 90 seconds, and manual refresh is
+  throttled to the same window. There are no sparklines or extra CoinGecko calls.
+- **Stale prices are labelled, never fabricated.** The last good response is persisted
+  (`expo-secure-store`) so a cold start can show it. On HTTP 429/failure the app backs
+  off (60s, doubling, capped at 5 minutes) and shows the last known price labelled
+  **stale** with its fetch time. It never invents a price and never hides the vault
+  balances.
 
 **EAS preview APK** (internal distribution):
 
@@ -394,10 +432,23 @@ whitelist addresses: each is listed as Failed with its signature and a Solana Ex
   `create_vault`.
 - SOL destinations are plain pubkeys. Token destinations must be token accounts whose
   owner is one of the five wallets; the driver derives the associated token account.
-- The program code itself is deployed with the standard upgrade authority on devnet.
-  The vault _state_ cannot be changed by any instruction, but an upgrade could replace
-  the code. To remove that last trust assumption, run
-  `solana program set-upgrade-authority <PROGRAM_ID> --final` (irreversible).
+- **Immutable vault state, upgradeable program code.** Vault _state_ is immutable:
+  the owner and the five withdrawal addresses are written once in `create_vault`, and
+  no instruction can change, add to, or replace them. The program _code_ on devnet
+  still has an upgrade authority (`HYpznfyM3CJRkDaHZGwiXKgAEi5kkSE2APcr4XSqea24`),
+  which could replace the code for future transactions. The upgrade authority is the
+  one remaining trust assumption and **must be burned before mainnet**:
+  `solana program set-upgrade-authority PT9dNpiHMoxqWXSmdwSF63DYv6Q41XDdVwpHnHXwVS7 --final`
+  (irreversible). Until it is burned, treat the deployed program as upgradeable.
+- **Classic SPL Token only.** Deposits and withdrawals support only mints owned by the
+  classic SPL Token program (`TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA`). Token-2022
+  mints are not supported.
+- **Other tokens are unpriced.** Holdings shows SOL and USDC market prices from
+  CoinGecko; any other SPL token in the vault is shown by balance only, with no
+  market price.
+- **History can be slow.** The History tab reads `getSignaturesForAddress` and then
+  `getParsedTransaction` per transaction from the public devnet RPC, so it can be slow
+  or rate-limited. There is a Refresh action; history is never mocked or faked.
 - A pre-funded (griefed) vault or token-account PDA is still creatable: the program
   switches to `allocate` + `assign` instead of `create_account`, so deposits cannot
   permanently block vault creation.
@@ -412,7 +463,8 @@ whitelist addresses: each is listed as Failed with its signature and a Solana Ex
 | Repository       | https://github.com/Skylord1222A/long-tail-seeker-vault                                                                        |
 | Program (devnet) | `PT9dNpiHMoxqWXSmdwSF63DYv6Q41XDdVwpHnHXwVS7`                                                                                 |
 | Mobile app APK   | https://expo.dev/artifacts/eas/5PMWHdq3RCSGYhF66sCj01iHkuvjDSZG83_pmAXFzpA.apk (build `fe3a3192-a4e7-4b3f-a51a-500317d60243`) |
-| Demo video       | **TODO** — not uploaded yet                                                                                                   |
+| Demo video       | https://youtube.com/shorts/PxoZ4S1Yjxk                                                                                        |
+| X post           | https://x.com/Dannyart_/status/2132635567036768654                                                                            |
 | Network          | Solana **devnet only** — test SOL and test SPL tokens, no mainnet, no real money                                              |
 
 Program tests: 14/14 passing (see [Tests](#tests)).
