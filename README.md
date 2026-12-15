@@ -346,6 +346,43 @@ scripts/      build/test and deploy helpers
 deployments/  devnet run results (public data only)
 ```
 
+## Screenshots
+
+Captured on a physical Seeker device running the migrated APK (build `fe3a3192`).
+
+### Vault home: the five permanent withdrawal addresses
+
+![Vault home showing the existing vault, its five permanent whitelist addresses, vault address and live value with CoinGecko attribution](docs/screenshots/create-five.jpg)
+
+Shows the connected Mobile Wallet Adapter signer, the existing vault with its five
+permanent withdrawal addresses (1-5, each with Show/Copy), the vault PDA and the live
+vault value in USD and NGN with "Data by CoinGecko API" attribution.
+
+### Holdings: keyless prices and deposit QR
+
+![Holdings tab with SOL and USDC balances, USD and NGN values, CoinGecko attribution and the vault deposit QR code](docs/screenshots/holdings-qr.jpg)
+
+Shows total vault value, SOL and USDC allocations with 24h change, the last-updated
+time, "Data by CoinGecko API", and the QR code of the vault deposit address (the vault
+PDA, not the owner wallet). Prices refresh at most every 90 seconds.
+
+### Confirm withdrawal: whitelisted destination warning
+
+![Confirm withdrawal screen for 0.1 SOL to a whitelisted destination with the five-address warning and live SOL price](docs/screenshots/confirm-withdraw.jpg)
+
+Shows the withdrawal confirmation for 0.1 SOL to whitelist address #2, with the live
+SOL price in USD and NGN, and the warning that only the five addresses stored at vault
+creation can receive funds: anything else is rejected on-chain with `InvalidDestination`
+(`Custom(4)`) and no funds move.
+
+### Holdings: price-unavailable state
+
+![Holdings tab while prices are loading or unavailable, showing "Price unavailable" instead of a fabricated price](docs/screenshots/history.jpg)
+
+Shows the keyless market-data fallback: while the CoinGecko call is unavailable the
+screen reports "Price unavailable" and keeps the vault balances readable; it never
+fabricates a price.
+
 ## Security notes and limitations
 
 - **Devnet only.** Not audited. Do not reuse with real funds without an independent review.
