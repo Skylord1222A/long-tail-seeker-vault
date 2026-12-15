@@ -375,13 +375,14 @@ SOL price in USD and NGN, and the warning that only the five addresses stored at
 creation can receive funds: anything else is rejected on-chain with `InvalidDestination`
 (`Custom(4)`) and no funds move.
 
-### Real devnet history — failed non-whitelisted withdrawals, confirmed deposits/withdrawals
+### Real devnet history — failed withdrawals to non-whitelisted destinations
 
-![History tab listing real devnet vault transactions, including failed withdrawals to non-whitelisted destinations, each with a signature and Solana Explorer link](docs/screenshots/history.jpg)
+![History tab showing real devnet vault history with failed withdrawals to non-whitelisted destinations, each with a signature and Solana Explorer link](docs/screenshots/history.jpg)
 
-Shows the vault history read live from devnet, newest first: failed non-whitelisted
-withdrawals alongside confirmed deposits and withdrawals, each with its signature and
-a Solana Explorer (devnet) link. Nothing in the list is mocked.
+Shows the vault history read live from devnet, newest first. The visible entries are
+withdrawals rejected on-chain because the destination is not one of the five permanent
+whitelist addresses: each is listed as Failed with its signature and a Solana Explorer
+(devnet) link. Nothing in the list is mocked.
 
 ## Security notes and limitations
 
