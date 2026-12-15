@@ -375,13 +375,13 @@ SOL price in USD and NGN, and the warning that only the five addresses stored at
 creation can receive funds: anything else is rejected on-chain with `InvalidDestination`
 (`Custom(4)`) and no funds move.
 
-### Holdings: price-unavailable state
+### Real devnet history — failed non-whitelisted withdrawals, confirmed deposits/withdrawals
 
-![Holdings tab while prices are loading or unavailable, showing "Price unavailable" instead of a fabricated price](docs/screenshots/history.jpg)
+![History tab listing real devnet vault transactions, including failed withdrawals to non-whitelisted destinations, each with a signature and Solana Explorer link](docs/screenshots/history.jpg)
 
-Shows the keyless market-data fallback: while the CoinGecko call is unavailable the
-screen reports "Price unavailable" and keeps the vault balances readable; it never
-fabricates a price.
+Shows the vault history read live from devnet, newest first: failed non-whitelisted
+withdrawals alongside confirmed deposits and withdrawals, each with its signature and
+a Solana Explorer (devnet) link. Nothing in the list is mocked.
 
 ## Security notes and limitations
 
